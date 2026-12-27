@@ -1,26 +1,114 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand palette */
+  --bk-primary: #155eef;
+  --bk-primary-hover: #1249c7;
+  --bk-secondary: #0d9488;
+  --bk-secondary-soft: #f0fdfa;
+  --bk-accent: #16a34a;
+  --bk-accent-soft: #f0fdf4;
+  --bk-warning: #b45309;
+  --bk-warning-soft: #fffbeb;
+  --bk-danger: #dc2626;
+  --bk-danger-soft: #fef2f2;
+
+  /* Surfaces, text and borders */
+  --bk-background: #f8fafc;
+  --bk-surface: #ffffff;
+  --bk-foreground: #0f172a;
+  --bk-muted: #64748b;
+  --bk-border: #e2e8f0;
+  --bk-border-strong: #cbd5e1;
+
+  /* Shape and elevation */
+  --bk-radius-card: 1rem;
+  --bk-shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 6px 20px rgb(15 23 42 / 0.04);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--bk-primary);
+  --color-primary-hover: var(--bk-primary-hover);
+  --color-secondary: var(--bk-secondary);
+  --color-secondary-soft: var(--bk-secondary-soft);
+  --color-accent: var(--bk-accent);
+  --color-accent-soft: var(--bk-accent-soft);
+  --color-warning: var(--bk-warning);
+  --color-warning-soft: var(--bk-warning-soft);
+  --color-danger: var(--bk-danger);
+  --color-danger-soft: var(--bk-danger-soft);
+
+  --color-background: var(--bk-background);
+  --color-surface: var(--bk-surface);
+  --color-foreground: var(--bk-foreground);
+  --color-muted: var(--bk-muted);
+  --color-border: var(--bk-border);
+  --color-border-strong: var(--bk-border-strong);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius-card: var(--bk-radius-card);
+  --shadow-card: var(--bk-shadow-card);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bk-background);
+    color: var(--bk-foreground);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+
+  :where(a, button, input, select, textarea, [tabindex]) {
+    touch-action: manipulation;
+  }
+
+  input[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--bk-primary);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Quiet healthcare-tinted hero surface built from the Step 01 brand palette. */
+.bk-hero-surface {
+  background-color: var(--bk-background);
+  background-image:
+    radial-gradient(60% 55% at 50% 0%, rgb(21 94 239 / 0.07), transparent 72%),
+    radial-gradient(42% 45% at 86% 18%, rgb(13 148 136 / 0.06), transparent 70%),
+    radial-gradient(38% 40% at 12% 22%, rgb(22 163 74 / 0.04), transparent 70%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
