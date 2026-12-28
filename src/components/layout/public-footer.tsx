@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { Info, Plus } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -9,12 +9,14 @@ import { cn, FOCUS_RING } from "@/lib/utils";
 const FOOTER_NAV_ITEMS = [
   { label: "Home", href: ROUTES.home },
   { label: "Medicines", href: ROUTES.medicines },
+  { label: "Order Guide", href: ROUTES.orderGuide },
   { label: "Store Profile", href: ROUTES.storeProfile },
   { label: "Stock Update History", href: ROUTES.stockHistory },
+  { label: "Help", href: ROUTES.help },
 ] as const;
 
 const STOREFRONT_DISCLOSURE =
-  "Demo storefront — live inventory, pharmacy contact details and ordering are not connected.";
+  "Demo storefront - live inventory, pharmacy contact details and ordering are not connected.";
 
 /** Cache stable copyright-year annotations under Cache Components prerendering. */
 async function getCurrentYear() {
@@ -85,7 +87,15 @@ export async function PublicFooter() {
               <Badge variant="neutral">Details pending verification</Badge>
             </div>
             <p className="mt-4 text-xs leading-relaxed text-muted">
-              Counter QR poster is not available in this demo yet.
+              <Link
+                href={ROUTES.qrPoster}
+                className={cn(
+                  "inline-flex min-h-11 items-center rounded-lg font-medium text-primary underline-offset-4 transition-colors hover:underline",
+                  FOCUS_RING,
+                )}
+              >
+                View printable counter QR poster
+              </Link>
             </p>
           </div>
         </div>
@@ -100,3 +110,5 @@ export async function PublicFooter() {
     </footer>
   );
 }
+
+

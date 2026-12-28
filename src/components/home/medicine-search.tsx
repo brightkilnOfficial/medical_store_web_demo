@@ -100,7 +100,13 @@ export function MedicineSearch() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="w-full min-w-0">
+    <form
+      onSubmit={handleSubmit}
+      noValidate
+      role="search"
+      aria-label="Search medicines"
+      className="w-full min-w-0"
+    >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
         <div onBlur={handleBlur} className="relative min-w-0 flex-1 text-left">
           <SearchInput

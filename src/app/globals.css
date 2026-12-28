@@ -99,6 +99,196 @@
     radial-gradient(38% 40% at 12% 22%, rgb(22 163 74 / 0.04), transparent 70%);
 }
 
+/* Counter QR poster: clean, high-contrast presentation on screen and paper. */
+.bk-poster {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid var(--bk-border);
+  border-radius: var(--bk-radius-card);
+  background: var(--bk-surface);
+  box-shadow: var(--bk-shadow-card);
+  padding: clamp(1.5rem, 5vw, 3rem);
+  color: var(--bk-foreground);
+  text-align: center;
+}
+
+.bk-poster-preview-ribbon {
+  width: 100%;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--bk-warning);
+  border-radius: 0.5rem;
+  background: var(--bk-warning-soft);
+  padding: 0.5rem 0.75rem;
+  color: #78350f;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.bk-poster-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.bk-poster-brand-icon {
+  display: inline-flex;
+  height: 2.25rem;
+  width: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  background: var(--bk-primary);
+  color: #ffffff;
+}
+
+.bk-poster-title {
+  margin-top: 1.25rem;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.bk-poster-instruction {
+  margin-top: 0.625rem;
+  max-width: 42ch;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--bk-muted);
+}
+
+.bk-poster-qr-frame {
+  display: flex;
+  width: min(100%, 300px);
+  aspect-ratio: 1;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.75rem;
+  border: 1px solid var(--bk-border);
+  border-radius: 1rem;
+  background: #ffffff;
+  padding: 0.75rem;
+}
+
+.bk-poster-qr {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.bk-poster-link-block {
+  width: 100%;
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--bk-border);
+  padding-top: 1rem;
+}
+
+.bk-poster-label {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bk-muted);
+}
+
+.bk-poster-url {
+  margin-top: 0.375rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--bk-foreground);
+  overflow-wrap: anywhere;
+}
+
+.bk-poster-disclosure {
+  margin-top: 1.25rem;
+  max-width: 52ch;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--bk-muted);
+}
+
+@page {
+  margin: 12mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .bk-no-print,
+  a[href="#main-content"],
+  header,
+  footer,
+  nav {
+    display: none !important;
+  }
+
+  main#main-content {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .bk-poster {
+    width: 100% !important;
+    max-width: 118mm !important;
+    margin: 0 auto !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 8mm !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .bk-poster-preview-ribbon {
+    display: none !important;
+  }
+
+  .bk-poster-title {
+    margin-top: 5mm !important;
+    font-size: 18pt !important;
+  }
+
+  .bk-poster-instruction {
+    margin-top: 3mm !important;
+    font-size: 9.5pt !important;
+  }
+
+  .bk-poster-qr-frame {
+    width: 78mm !important;
+    max-width: 100% !important;
+    margin-top: 6mm !important;
+    padding: 3mm !important;
+  }
+
+  .bk-poster-link-block {
+    margin-top: 5mm !important;
+    padding-top: 4mm !important;
+  }
+
+  .bk-poster-label {
+    font-size: 7.5pt !important;
+  }
+
+  .bk-poster-url {
+    font-size: 9pt !important;
+  }
+
+  .bk-poster-disclosure {
+    margin-top: 4mm !important;
+    font-size: 7.5pt !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

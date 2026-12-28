@@ -31,7 +31,7 @@ export function EmptyState({
           {icon}
         </span>
       ) : null}
-      <h3 className="text-lg font-semibold text-foreground">{title}</h3>
+      <h2 className="text-lg font-semibold text-foreground">{title}</h2>
       {description ? (
         <p className="mt-2 max-w-[52ch] text-sm leading-relaxed text-muted">
           {description}

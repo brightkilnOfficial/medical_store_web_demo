@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useId, useRef, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { Plus, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
-import { BRAND, PUBLIC_NAV_ITEMS, ROUTES } from "@/lib/constants";
+import { BRAND, PUBLIC_MOBILE_NAV_ITEMS, ROUTES } from "@/lib/constants";
 import { cn, FOCUS_RING } from "@/lib/utils";
 
 const FOCUSABLE_SELECTOR =
@@ -143,7 +143,7 @@ export function MobileNavDrawer({ open, onClose }: MobileNavDrawerProps) {
           className="min-h-0 flex-1 overflow-y-auto px-3 py-4"
         >
           <ul className="flex flex-col gap-1">
-            {PUBLIC_NAV_ITEMS.map((item) => {
+            {PUBLIC_MOBILE_NAV_ITEMS.map((item) => {
               const isActive = pathname === item.href;
               return (
                 <li key={item.href}>
@@ -187,3 +187,4 @@ export function MobileNavDrawer({ open, onClose }: MobileNavDrawerProps) {
     document.body,
   );
 }
+
